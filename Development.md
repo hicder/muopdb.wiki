@@ -1,4 +1,4 @@
-## Dependencies
+# Dependencies
 Most of the dependencies are fetched through Cargo, so it's automatically handled.
 The only manual dependencies you'll need is HDF5. The `hdf5` crate is only compatible with the old version of HDF5 on the system.
 
