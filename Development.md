@@ -22,7 +22,7 @@ cmake -DCMAKE_INSTALL_PREFIX:PATH=$HDF5_DIR .. && cmake --build . --target insta
 Make sure you set `HDF5_DIR` in your `.bashrc` or `.zshrc`, so you don't need to export every time.
 
 Then, go back to your muopdb checkout and try building it
-``
+```
 cargo build --release
 ```
 
