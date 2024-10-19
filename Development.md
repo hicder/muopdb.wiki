@@ -19,9 +19,11 @@ git checkout hdf5-1_10_11
 cmake -DCMAKE_INSTALL_PREFIX:PATH=$HDF5_DIR .. && cmake --build . --target install --config Release -j 5
 ```
 
+Make sure you set `HDF5_DIR` in your `.bashrc` or `.zshrc`, so you don't need to export every time.
+
 Then, go back to your muopdb checkout and try building it
-```
-HDF5_DIR=/home/hieu/code/deps/hdf5-1_10_11 cargo build --release
+``
+cargo build --release
 ```
 
 # Benchmark
@@ -30,10 +32,10 @@ We will use `cargo bench` for our benchmark. Guide [here](https://doc.rust-lang.
 # Profile
 We will use `cargo flamegraph` for our benchmark. You can do something like:
 ```
-HDF5_DIR=/home/hieu/code/deps/hdf5-1_10_11 cargo flamegraph --package <package_name> --unit-test -- <test_name>
+cargo flamegraph --package <package_name> --unit-test -- <test_name>
 ```
 
 For example, 
 ```
-HDF5_DIR=/home/hieu/code/deps/hdf5-1_10_11 cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantizer_simd
+cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantizer_simd
 ```
