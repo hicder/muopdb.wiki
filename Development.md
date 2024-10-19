@@ -23,3 +23,17 @@ Then, go back to your muopdb checkout and try building it
 ```
 HDF5_DIR=/home/hieu/code/deps/hdf5-1_10_11 cargo build --release
 ```
+
+# Benchmark
+We will use `cargo bench` for our benchmark. Guide [here](https://doc.rust-lang.org/1.12.1/book/benchmark-tests.html)
+
+# Profile
+We will use `cargo flamegraph` for our benchmark. You can do something like:
+```
+HDF5_DIR=/home/hieu/code/deps/hdf5-1_10_11 cargo flamegraph --package <package_name> --unit-test -- <test_name>
+```
+
+For example, 
+```
+HDF5_DIR=/home/hieu/code/deps/hdf5-1_10_11 cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantizer_simd
+```
