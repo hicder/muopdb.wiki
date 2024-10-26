@@ -19,7 +19,7 @@ cargo build --release
 ```
 
 # Benchmark
-We will use `cargo bench` for our benchmark. Guide [here](https://doc.rust-lang.org/1.12.1/book/benchmark-tests.html)
+We will use `criterion` crate for benchmarking. Guide [here](https://bheisler.github.io/criterion.rs/book/). Use `cargo bench` to run our benchmarks.
 
 # Profile
 We will use `cargo flamegraph` for our benchmark. You can do something like:
