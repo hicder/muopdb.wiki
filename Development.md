@@ -1,16 +1,15 @@
 # Dependencies
 Most of the dependencies are fetched through Cargo, so it's automatically handled.
-The only manual dependencies you'll need is HDF5. You can probably use the hdf5 shipped with your system/distro
+There are a few manual dependencies you'll need such as HDF5 and protobuf. You can probably use the dependencies shipped with your system/distro.
 
-To install hdf5 library to a custom location and use it:
 * On Linux
 ```
-sudo pacman -Syu hdf5
+sudo pacman -Syu hdf5 protobuf
 ```
 
 * On Mac
 ```
-brew install hdf5
+brew install hdf5 protobuf
 ```
 
 Then, go back to your muopdb checkout and try building it
