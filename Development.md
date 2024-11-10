@@ -4,12 +4,12 @@ There are a few manual dependencies you'll need such as HDF5 and protobuf. You c
 
 * On Linux
 ```
-sudo pacman -Syu hdf5 protobuf
+sudo pacman -Syu hdf5 protobuf openblas
 ```
 
 * On Mac
 ```
-brew install hdf5 protobuf
+brew install hdf5 protobuf openblas
 ```
 
 Then, go back to your muopdb checkout and try building it
