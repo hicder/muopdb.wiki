@@ -52,10 +52,11 @@ Note that, we require posting lists to be sorted before or after remapping, and 
 
 The way we assign ids is:
 ```
+counter = 0
 For each posting list p_i:
-  For each d_i_j in posting list p_i:
-    If d_i_j not in multiple posting list and not assigned: assign new id
-    Else if d_i_j in multiple posting list and not assigned:
-      Find number of documents before d_i_j, assign that id
-      Go and assign ids to all unassigned document before d_i_j in the posting lists that d_i_j is in.
+  For each d_j in posting list p_i:
+    If d_j not in multiple posting list and not assigned: assign new id to be counter. Increment counter.
+    Else if d_j in multiple posting list and not assigned:
+      Assume there are x documents before d_j, assign d_j to be x
+      Go and assign ids to all unassigned document before d_j in the posting lists that d_j is in. Make sure finish assigning a posting list before moving on to the next to the next posting list to optimize for locality.
 ```
