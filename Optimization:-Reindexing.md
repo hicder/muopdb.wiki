@@ -3,9 +3,9 @@ This doc describes an optimization MuopDB uses in various places: reindexing of 
 Currently, each MuopDB index (be it HNSW or IVF) is immutable. We plan to add mutable index types in the future. Having immutable index makes it easier to apply certain optimizations while building the index in the index building phase.
 
 Right now, the index usually comprises of 2 files
-* vector_storage
+* `vector_storage`
   * This file contains the embeddings of all documents inside the index
-* index
+* `index`
   * This file is the on-disk representation of the index itself, be it HNSW graph or IVF. 
 
 Also, in this document, embedding and vector will be used interchangeably. Currently we only supported dense vector, so it's just a vector of float32.
@@ -28,3 +28,24 @@ For example: we have 2 centroid: c1, c2. Each centroid will have 5 documents in 
 c1 -> [1, 3, 5, 7, 9]
 c2 -> [2, 4, 6, 8, 9]
 ```
+
+That means, if a page can only contain 2 vectors, then scanning `c1` will require 5 pages read. However, if we re-index the document ids by mapping:
+```
+1 -> 0
+3 -> 1
+5 -> 2
+7 -> 3
+9 -> 8
+2 -> 4
+4 -> 5
+6 -> 6
+8 -> 7
+```
+then the posting lists will look like
+```
+c1 -> [0,1,2,3,8]
+c2 -> [4,5,6,7,8]
+```
+Then if we scan `c1`, we will just need 3 pages instead of 5 pages.
+
+Note that, we require posting lists to be sorted before or after remapping, and even after remapping, scanning the posting list and translating them to original doc_id, we still need them to be sorted.
