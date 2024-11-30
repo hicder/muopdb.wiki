@@ -21,4 +21,10 @@ Here, for each level, we will do the BFS in that level, and if we have not seen 
 # IVF
 IVF consists of multiple posting lists. Each posting list is a list of documents who are in the same clusters (aka list of "similar" documents). Note that a document can exist in multiple posting lists, and in each posting list, documents are sorted in increasing order of their ids. Each posting list will be represented by its centroid.
 
-During query, we will find a few closest centroids to the query vector
+During query, we will find a few closest centroids to the query vector, and scan the posting lists of those centroids, and for each document inside those posting lists, we compute the distance between that document and the query vector, and we pick the k nearest ones.
+
+For example: we have 2 centroid: c1, c2. Each centroid will have 5 documents in its posting list, and we have document 9 being in both centroids' posting lists.
+```
+c1 -> [1, 3, 5, 7, 9]
+c2 -> [2, 4, 6, 8, 9]
+```
