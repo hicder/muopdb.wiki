@@ -19,7 +19,7 @@ Read more about HNSw [here](https://www.pinecone.io/learn/series/faiss/hnsw/)
 Here, for each level, we will do the BFS in that level, and if we have not seen that node, we will assign that node the next id. Why? Because BFS will likely assign all the siblings of the same parent node will have consecutive ids. Since during HNSW traversal, we will need to fetch embeddings for all the siblings to get the closest nodes to the query vector, this naturally helps with the locality when fetching embeddings from vector storage.
 
 # IVF
-IVF consists of multiple posting lists. Each posting list is a list of documents who are in the same clusters (aka list of "similar" documents). Note that a document can exist in multiple posting lists, and in each posting list, documents are sorted in increasing order of their ids. Each posting list will be represented by its centroid.
+IVF consists of multiple posting lists. Each posting list is a list of documents who are in the same clusters (aka list of "similar" documents). Note that a document can exist in multiple posting lists, and in each posting list, documents are sorted in increasing order of their ids (this is useful when we want to intersect 2 posting lists [for example](https://leetcode.com/problems/intersection-of-two-arrays/description/)). Each posting list will be represented by its centroid.
 
 During query, we will find a few closest centroids to the query vector, and scan the posting lists of those centroids, and for each document inside those posting lists, we compute the distance between that document and the query vector, and we pick the k nearest ones.
 
@@ -49,3 +49,13 @@ c2 -> [4,5,6,7,8]
 Then if we scan `c1`, we will just need 3 pages instead of 5 pages.
 
 Note that, we require posting lists to be sorted before or after remapping, and even after remapping, scanning the posting list and translating them to original doc_id, we still need them to be sorted.
+
+The way we assign ids is:
+```
+For each posting list p_i:
+  For each d_i_j in posting list p_i:
+    If d_i_j not in multiple posting list and not assigned: assign new id
+    Else if d_i_j in multiple posting list and not assigned:
+      Find number of documents before d_i_j, assign that id
+      Go and assign ids to all unassigned document before d_i_j in the posting lists that d_i_j is in.
+```
