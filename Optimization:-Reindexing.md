@@ -18,7 +18,7 @@ Read more about HNSW [here](https://www.pinecone.io/learn/series/faiss/hnsw/)
 
 During query, starting from the top level, it will traverse the graph (in an BFS fashion) to find the nearest nodes, then moving on to the next level, starting from that node we found in the previous level.
 
-Naturally, to optimize for locality, for each level, we will do the BFS in that level, and if we have not seen that node, we will assign that node the current value of `counter`, and then increment `counter`. Why? Because BFS will likely assign all the siblings of the same parent node will have consecutive ids. Since during HNSW traversal, we will need to fetch embeddings for all the siblings to get the closest nodes to the query vector, this naturally helps with the locality when fetching embeddings from vector storage.
+Naturally, to optimize for locality, for each level, we will do the BFS in that level, and if we have not seen that node, we will assign that node the current value of `counter`, and then increment `counter`. Why? Because we will likely assign all the siblings of the same parent node to have consecutive ids. Since during HNSW traversal, we will need to fetch embeddings for all the siblings to get the closest nodes to the query vector, this naturally helps with the locality when fetching embeddings from vector storage.
 
 For concrete example, take a look at the graph below. Note that this is just a portion of this graph. In this example, we try to remap the ids so that connected nodes are closer in terms of ids (so it's likely to be in the same page in the `vector_storage`)
 
