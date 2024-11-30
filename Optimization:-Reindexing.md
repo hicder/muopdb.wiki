@@ -7,5 +7,18 @@ Right now, the index usually comprises of 2 files
   * This file contains the embeddings of all documents inside the index
 * index
   * This file is the on-disk representation of the index itself, be it HNSW graph or IVF. 
+
+Also, in this document, embedding and vector will be used interchangeably. Currently we only supported dense vector, so it's just a vector of float32.
+
 # Intuition
-The usecase for our vector index is to find k nearest neighbors. That means, as we traverse the index, we will need to access the vector_storage in order to compute the distance between the query vector and each embedding. That means, if we reorder the embeddings in the vector storage so that it's much more likely to request the next embedding in the same page, we will hit the page cache and avoid going to disk.
+The usecase for our vector index is to find k nearest neighbors. That means, as we traverse the index, we will need to access the vector_storage in order to compute the distance between the query vector and each embedding. Consequently, if we reorder the embeddings in the vector storage so that it's much more likely to request the next embedding in the same page, we will hit the page cache and avoid going to disk.
+
+# HSNW
+Read more about HNSw [here](https://www.pinecone.io/learn/series/faiss/hnsw/)
+
+Here, for each level, we will do the BFS in that level, and if we have not seen that node, we will assign that node the next id. Why? Because BFS will likely assign all the siblings of the same parent node will have consecutive ids. Since during HNSW traversal, we will need to fetch embeddings for all the siblings to get the closest nodes to the query vector, this naturally helps with the locality when fetching embeddings from vector storage.
+
+# IVF
+IVF consists of multiple posting lists. Each posting list is a list of documents who are in the same clusters (aka list of "similar" documents). Note that a document can exist in multiple posting lists, and in each posting list, documents are sorted in increasing order of their ids. Each posting list will be represented by its centroid.
+
+During query, we will find a few closest centroids to the query vector
