@@ -4,7 +4,7 @@ Currently, each MuopDB index (be it HNSW or IVF) is immutable. We plan to add mu
 
 Right now, the index usually comprises of 2 files
 * `vector_storage`
-  * This file contains the embeddings of all documents inside the index
+  * This file contains the embeddings of all documents inside the index. It's just a flat file.
 * `index`
   * This file is the on-disk representation of the index itself, be it HNSW graph or IVF. 
 
