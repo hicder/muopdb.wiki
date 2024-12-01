@@ -14,6 +14,8 @@ Also, in this document, embedding and vector will be used interchangeably. Curre
 The usecase for our vector index is to find k nearest neighbors. That means, as we traverse the index, we will need to access the vector_storage in order to compute the distance between the query vector and each embedding. Consequently, if we reorder the embeddings in the vector storage so that it's much more likely to request the next embedding in the same page, we will hit the page cache and avoid going to disk.
 
 # HSNW
+Status: Landed.
+
 Read more about HNSW [here](https://www.pinecone.io/learn/series/faiss/hnsw/)
 
 During query, starting from the top level, it will traverse the graph (in an BFS fashion) to find the nearest nodes, then moving on to the next level, starting from that node we found in the previous level.
@@ -25,6 +27,8 @@ For concrete example, take a look at the graph below. Note that this is just a p
 <img width="2069" alt="Screenshot 2024-11-30 at 3 55 28 PM" src="https://github.com/user-attachments/assets/77165f0a-3e82-46e7-b606-9a34580fd3cd">
 
 # IVF
+Status: Design done. WIP.
+
 Read more about IVF [here](https://zilliz.com/learn/vector-index#What-is-an-inverted-file-index)
 
 IVF consists of multiple posting lists. Each posting list is a list of documents who are in the same clusters (aka list of "similar" documents). Note that a document can exist in multiple posting lists, and in each posting list, documents are sorted in increasing order of their ids (this is useful when we want to intersect 2 posting lists [for example](https://leetcode.com/problems/intersection-of-two-arrays/description/)). Each posting list will be represented by its centroid.
