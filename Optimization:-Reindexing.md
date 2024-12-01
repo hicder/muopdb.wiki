@@ -1,6 +1,6 @@
 This doc describes an optimization MuopDB uses in various places: reindexing of ids inside an index.
 # Background
-Currently, each MuopDB index (be it HNSW or IVF) is immutable. We plan to add mutable index types in the future. Having immutable index makes it easier to apply certain optimizations while building the index in the index building phase.
+Currently, each MuopDB index (be it HNSW or IVF) is immutable. We plan to add mutable index types in the future. Having immutable index makes it easier to apply certain optimizations in the index building phase.
 
 Right now, the index usually comprises of 2 files
 * `vector_storage`
@@ -8,17 +8,17 @@ Right now, the index usually comprises of 2 files
 * `index`
   * This file is the on-disk representation of the index itself, be it HNSW graph or IVF. 
 
-Also, in this document, embedding and vector will be used interchangeably. Currently we only supported dense vector, so it's just a vector of float32.
+Also, in this document, embedding and vector will be used interchangeably. Currently we only support dense vector, so it's just a vector of float32.
 
 # Intuition
-The usecase for our vector index is to find k nearest neighbors. That means, as we traverse the index, we will need to access the vector_storage in order to compute the distance between the query vector and each embedding. Consequently, if we reorder the embeddings in the vector storage so that it's much more likely to request the next embedding in the same page, we will hit the page cache and avoid going to disk.
+The usecase for our vector index is to find k nearest neighbors. That means, as we traverse the index, we will need to access the vector storage in order to compute the distance between the query vector and each embedding. Consequently, if we reorder the embeddings in the vector storage so that it's much more likely to request the next embedding in the same page, we will hit the page cache and avoid going to disk.
 
 # HSNW
 Status: Optimization landed.
 
 Read more about HNSW [here](https://www.pinecone.io/learn/series/faiss/hnsw/)
 
-During query, starting from the top level, it will traverse the graph (in an BFS fashion) to find the nearest nodes, then moving on to the next level, starting from that node we found in the previous level.
+During query, starting from the top level, it will traverse the graph (in an BFS fashion) to find the nearest nodes, then moving on to the next level, starting from the nodes we found in the previous level.
 
 Naturally, to optimize for locality, for each level, we will do the BFS in that level, and if we have not seen that node, we will assign that node the current value of `counter`, and then increment `counter`. Why? Because we will likely assign all the siblings of the same parent node to have consecutive ids. Since during HNSW traversal, we will need to fetch embeddings for all the siblings to get the closest nodes to the query vector, this naturally helps with the locality when fetching embeddings from vector storage.
 
@@ -35,7 +35,7 @@ IVF consists of multiple posting lists. Each posting list is a list of documents
 
 During query, we will find a few closest centroids to the query vector, and scan the posting lists of those centroids, and for each document inside those posting lists, we compute the distance between that document and the query vector, and we pick the k nearest ones.
 
-For example: we have 2 centroid: c1, c2. Each centroid will have 5 documents in its posting list, and we have document 9 being in both centroids' posting lists.
+For example: we have 2 centroids: c1, c2. Each centroid will have 5 documents in its posting list, and we have document 9 being in both centroids' posting lists.
 ```
 c1 -> [1, 3, 5, 7, 9]
 c2 -> [2, 4, 6, 8, 9]
@@ -71,6 +71,6 @@ For each posting list p_i:
     Else if d_j in multiple posting list and not assigned:
       Assume there are x documents before d_j, assign d_j to be x
       Go and assign ids to all unassigned document before d_j in the posting lists that d_j is in. 
-      Make sure finish assigning a posting list before moving on to the next to the next posting list 
+      Make sure finish assigning a posting list before moving on to the next posting list 
       to optimize for locality.
 ```
