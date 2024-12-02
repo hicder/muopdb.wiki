@@ -30,3 +30,63 @@ For example,
 ```
 cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantizer_simd
 ```
+
+# Run locally
+Make sure you setup the directory (I use `/mnt/muopdb`) as followed:
+```
+➜  muopdb tree .
+.
+├── data
+│   ├── hieu-no-reindex-1
+│   │   ├── hnsw
+│   │   │   ├── index
+│   │   │   └── vector_storage
+│   │   └── quantizer
+│   │       ├── codebook
+│   │       └── product_quantizer_config.yaml
+│   ├── hieu-reindex-1
+│   │   ├── hnsw
+│   │   │   ├── index
+│   │   │   └── vector_storage
+│   │   └── quantizer
+│   │       ├── codebook
+│   │       └── product_quantizer_config.yaml
+│   └── hieu-reindex-2
+│       ├── hnsw
+│       │   ├── index
+│       │   ├── temp
+│       │   └── vector_storage
+│       └── quantizer
+│           ├── codebook
+│           └── product_quantizer_config.yaml
+└── indices
+    └── version_1
+```
+
+In `/mnt/indices/version_1`, it should have the list of indices in `/mnt/muopdb/data`:
+```
+➜  muopdb cat /mnt/muopdb/indices/version_1
+{
+  "indices": [
+    {
+      "name": "hieu-reindex-1"
+    },
+    {
+      "name": "hieu-reindex-2"
+    },
+    {
+      "name": "hieu-no-reindex-1"
+    }
+  ]
+}
+```
+
+Then, run the index server:
+```
+env RUST_LOG=debug ./target/release/index_server --node-id 0 --index-config-path /mnt/muopdb/indices --index-data-path /mnt/muopdb/data --port 9002
+```
+
+Then, run the CLI to query:
+```
+env RUST_LOG=info ./target/release/client --port=9002 --node-type=1 --index-name=hieu-no-reindex-1
+```
