@@ -31,7 +31,7 @@ For example,
 cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantizer_simd
 ```
 
-# Run locally
+# Run MuopDB locally
 Make sure you setup the directory (I use `/mnt/muopdb`) as followed:
 ```
 ➜  muopdb tree .
