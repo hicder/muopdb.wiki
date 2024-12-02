@@ -31,6 +31,19 @@ For example,
 cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantizer_simd
 ```
 
+# Build an index
+Make sure you have the input file stored somewhere. I choose `/home/hieu/Downloads/sift-128-euclidean.hdf5`
+
+Then, go to your `muopdb` checkout and build
+```
+cargo build --release
+```
+
+Then run the `index_writer`
+```
+rm -rf /mnt/muopdb/data/hieu-reindex-1 && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /mnt/muopdb/data/hieu-reindex-1 --dataset-name "/train" --reindex
+```
+
 # Run MuopDB locally
 Make sure you setup the directory (I use `/mnt/muopdb`) as followed:
 ```
