@@ -1,9 +1,8 @@
 ## Navigation
 - [[Home]]
-- [[Installation]]
-- [[Configuration]]
+- [[Architecture]]
+- [[Reading]]
 
-## Resources
-- [[FAQ]]
-- [[Troubleshooting]]
+## Development
+- [[Optimizations]]
 
