@@ -34,8 +34,8 @@ cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantize
 # Run MuopDB locally
 Make sure you setup the directory (I use `/mnt/muopdb`) as followed:
 ```
-➜  muopdb tree .
-.
+➜  muopdb git:(master) tree /mnt/muopdb
+/mnt/muopdb
 ├── data
 │   ├── hieu-no-reindex-1
 │   │   ├── hnsw
@@ -79,6 +79,11 @@ In `/mnt/indices/version_1`, it should have the list of indices in `/mnt/muopdb/
     }
   ]
 }
+```
+
+Then, go to you muopdb checkout and build
+```
+cargo build --release
 ```
 
 Then, run the index server:
