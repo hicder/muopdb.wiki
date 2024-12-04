@@ -72,8 +72,7 @@ cargo build --release
 
 Then run the `index_writer`
 ```
-rm -rf /mnt/muopdb/data/sift128-spann && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /mnt/muopdb/data/sift128-spann --dataset-name "/train" --config-path=/mnt/muopdb/index_writer_config.yaml --index-type=spa
-nn
+rm -rf /mnt/muopdb/data/sift128-spann && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /mnt/muopdb/data/sift128-spann --dataset-name "/train" --config-path=/mnt/muopdb/index_writer_config.yaml --index-type=spann
 ```
 
 # Run MuopDB locally
