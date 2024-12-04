@@ -32,7 +32,38 @@ cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantize
 ```
 
 # Build an index
-Make sure you have the input file stored somewhere. I choose `/home/hieu/Downloads/sift-128-euclidean.hdf5`
+Make sure you have the following files
+* Input: `/home/hieu/Downloads/sift-128-euclidean.hdf5`
+* Config: `/mnt/muopdb/index_writer_config.yaml`
+
+The content of config:
+```
+base_config:
+  output_path: NONE
+  dimension: 128
+  max_memory_size: 1073741824
+  file_size: 1073741824
+  index_type: Spann
+hnsw_config:
+  num_layers: 4
+  max_num_neighbors: 32
+  ef_construction: 200
+  reindex: false
+  quantizer_type: NoQuantizer
+  subvector_dimension: 0
+  num_bits: 0
+  num_training_rows: 0
+  max_iteration: 0
+  batch_size: 0
+ivf_config:
+  num_clusters: 5
+  num_data_points: 10000
+  max_clusters_per_vector: 1
+  max_iteration: 1000
+  batch_size: 4
+  tolerance: 0.0
+  max_posting_list_size: 1000
+```
 
 Then, go to your `muopdb` checkout and build
 ```
@@ -41,7 +72,8 @@ cargo build --release
 
 Then run the `index_writer`
 ```
-rm -rf /mnt/muopdb/data/hieu-reindex-1 && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /mnt/muopdb/data/hieu-reindex-1 --dataset-name "/train" --reindex
+rm -rf /mnt/muopdb/data/hieu-reindex-1 && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /tmp/test_hieu --dataset-name "/train" --config-path=/mnt/muopdb/index_writer_config.yaml --index-type=spa
+nn
 ```
 
 # Run MuopDB locally
