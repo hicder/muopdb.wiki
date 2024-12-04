@@ -72,15 +72,14 @@ cargo build --release
 
 Then run the `index_writer`
 ```
-rm -rf /mnt/muopdb/data/hieu-reindex-1 && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /tmp/test_hieu --dataset-name "/train" --config-path=/mnt/muopdb/index_writer_config.yaml --index-type=spa
+rm -rf /mnt/muopdb/data/sift128-spann && time env RUST_LOG=debug ./target/release/index_writer --input-path /home/hieu/Downloads/sift-128-euclidean.hdf5 --output-path /mnt/muopdb/data/sift128-spann --dataset-name "/train" --config-path=/mnt/muopdb/index_writer_config.yaml --index-type=spa
 nn
 ```
 
 # Run MuopDB locally
 Make sure you setup the directory (I use `/mnt/muopdb/data`) as followed:
 ```
-➜  data tree .
-.
+/mnt/muopdb/data
 └── sift128-spann
     ├── base_config.yaml
     ├── centroids
@@ -92,6 +91,8 @@ Make sure you setup the directory (I use `/mnt/muopdb/data`) as followed:
     └── ivf
         ├── index
         └── vectors
+
+6 directories, 6 files
 ```
 
 In `/mnt/muopdb/indices/version_1`, it should have the list of indices in `/mnt/muopdb/data`:
