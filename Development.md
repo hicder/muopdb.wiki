@@ -77,50 +77,30 @@ nn
 ```
 
 # Run MuopDB locally
-Make sure you setup the directory (I use `/mnt/muopdb`) as followed:
+Make sure you setup the directory (I use `/mnt/muopdb/data`) as followed:
 ```
-➜  muopdb git:(master) tree /mnt/muopdb
-/mnt/muopdb
-├── data
-│   ├── hieu-no-reindex-1
-│   │   ├── hnsw
-│   │   │   ├── index
-│   │   │   └── vector_storage
-│   │   └── quantizer
-│   │       ├── codebook
-│   │       └── product_quantizer_config.yaml
-│   ├── hieu-reindex-1
-│   │   ├── hnsw
-│   │   │   ├── index
-│   │   │   └── vector_storage
-│   │   └── quantizer
-│   │       ├── codebook
-│   │       └── product_quantizer_config.yaml
-│   └── hieu-reindex-2
-│       ├── hnsw
-│       │   ├── index
-│       │   ├── temp
-│       │   └── vector_storage
-│       └── quantizer
-│           ├── codebook
-│           └── product_quantizer_config.yaml
-└── indices
-    └── version_1
+➜  data tree .
+.
+└── sift128-spann
+    ├── base_config.yaml
+    ├── centroids
+    │   ├── hnsw
+    │   │   ├── index
+    │   │   └── vector_storage
+    │   └── quantizer
+    │       └── no_op_quantizer_config.yaml
+    └── ivf
+        ├── index
+        └── vectors
 ```
 
-In `/mnt/indices/version_1`, it should have the list of indices in `/mnt/muopdb/data`:
+In `/mnt/muopdb/indices/version_1`, it should have the list of indices in `/mnt/muopdb/data`:
 ```
 ➜  muopdb cat /mnt/muopdb/indices/version_1
 {
   "indices": [
     {
-      "name": "hieu-reindex-1"
-    },
-    {
-      "name": "hieu-reindex-2"
-    },
-    {
-      "name": "hieu-no-reindex-1"
+      "name": "sift128-spann"
     }
   ]
 }
