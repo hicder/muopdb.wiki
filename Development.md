@@ -41,6 +41,7 @@ The content of config:
 base_config:
   output_path: NONE
   dimension: 128
+  reindex: false
   max_memory_size: 1073741824
   file_size: 1073741824
   index_type: Spann
@@ -48,7 +49,6 @@ hnsw_config:
   num_layers: 4
   max_num_neighbors: 32
   ef_construction: 200
-  reindex: false
   quantizer_type: NoQuantizer
   subvector_dimension: 0
   num_bits: 0
