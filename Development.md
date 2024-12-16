@@ -33,7 +33,7 @@ cargo flamegraph --package index --unit-test -- pq::tests::test_product_quantize
 
 # Build an index
 Make sure you have the following files
-* Input: `/home/hieu/Downloads/sift-128-euclidean.hdf5`
+* Input: `/home/hieu/Downloads/sift-128-euclidean.hdf5` (downloaded from https://ann-benchmarks.com/sift-128-euclidean.hdf5)
 * Config: `/mnt/muopdb/index_writer_config.yaml`
 
 The content of config:
