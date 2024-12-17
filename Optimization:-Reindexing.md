@@ -14,7 +14,6 @@ Also, in this document, embedding and vector will be used interchangeably. Curre
 The usecase for our vector index is to find k nearest neighbors. That means, as we traverse the index, we will need to access the vector storage in order to compute the distance between the query vector and each embedding. Consequently, if we reorder the embeddings in the vector storage so that it's much more likely to request the next embedding in the same page, we will hit the page cache and avoid going to disk.
 
 # HSNW
-Status: Optimization landed.
 
 Read more about HNSW [here](https://www.pinecone.io/learn/series/faiss/hnsw/)
 
@@ -27,7 +26,6 @@ For concrete example, take a look at the graph below. Note that this is just a p
 <img width="2069" alt="Screenshot 2024-11-30 at 3 55 28 PM" src="https://github.com/user-attachments/assets/77165f0a-3e82-46e7-b606-9a34580fd3cd">
 
 # IVF
-Status: IVF is landed. Optimization is landing soon.
 
 Read more about IVF [here](https://zilliz.com/learn/vector-index#What-is-an-inverted-file-index)
 
