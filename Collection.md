@@ -14,11 +14,15 @@ One note through out this page: we will refer to 2 types of ids: doc-id and poin
 
 # API
 
-We will only support 3 APIs for collection: search, insert, delete. 
-
+For collection, we will support 4 APIs: search, insert, delete, modify.
 * For `search`, we will fan-out the query to all the segments in the snapshot, then union the results (and taking top k results). We will need to be mindful of deleted documents.
 * For `insert`, we will insert the new document into the mutable segment. Note that this does not create a new version.
-* For `delete`, this is a little tricky. Refer to the next subsection.
+* For `delete`, we will delete the document from the segment that has it.
+* For `modify`, we will modify the document.
+
+Translating to each segment, however, we only support 3 APIs for segment: search, insert, delete. 
+* For `search`, `insert`, `delete`, that translate directly. However, `delete` is a bit trick, so refer to the next section.
+* For `modify`, this will be a `delete` followed by an `insert`
 
 ## Deletion
 
