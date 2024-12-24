@@ -8,6 +8,10 @@ Each collection will have multiple segments. There will be one mutable segment, 
 
 A new version is created when the list of segments changes. For example, if we merge 2 segments into one, or vacumm a segment (to cleanup the tombstone), a new version will be created.
 
+One note through out this page: we will refer to 2 types of ids: doc-id and point-id.
+* doc-id is the id that customers pass to us. It must be unique across the collection.
+* point-id is the id that is generated **within the segment**. It's only unique inside the segment, and could be re-used in different segments. The reason is that we want to map the doc-id into a continuous range from 0 to (number of doc in the segment).
+
 # API
 
 We will only support 3 APIs for collection: search, insert, delete. 
@@ -21,5 +25,8 @@ We will only support 3 APIs for collection: search, insert, delete.
 There is an invariant we maintain: a document could be in multiple segments, but it could only be in live (non-deleted) state in at most one segment. That means, when we delete, we will need to find the segment which that document is live, and then delete it.
 
 Each segment will now contains 3 more pieces of information, in a addition to the vector index and vector storage:
-* A Bloom filter to quickly identify whether a doc-id exists in this segment
-* 
+* A Bloom filter (BF) to quickly identify whether a doc-id exists in this segment. This is constructed during segment construction, and modified in the mutable segment. Once segment becomes immutable, BF is also no longer mutable.
+* A WAL to indicate any deletions that happen to this segment. This could be mutable even after 
+* A bitmap (BM) to indicate whether any document is deleted.
+
+The behavior 
