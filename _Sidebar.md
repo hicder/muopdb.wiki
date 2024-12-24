@@ -7,4 +7,5 @@
 
 ## Internals
 - [[Internals]]
+  - [[Collection]]
   - [[Optimization: Reindexing]]
