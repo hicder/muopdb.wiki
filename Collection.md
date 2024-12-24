@@ -1,5 +1,3 @@
-UNDER CONSTRUCTION - NOT READY
-
 # What is collection?
 It's just a table in other SQL databases.
 
