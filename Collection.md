@@ -26,7 +26,16 @@ There is an invariant we maintain: a document could be in multiple segments, but
 
 Each segment will now contains 3 more pieces of information, in a addition to the vector index and vector storage:
 * A Bloom filter (BF) to quickly identify whether a doc-id exists in this segment. This is constructed during segment construction, and modified in the mutable segment. Once segment becomes immutable, BF is also no longer mutable.
-* A WAL to indicate any deletions that happen to this segment. This could be mutable even after 
-* A bitmap (BM) to indicate whether any document is deleted.
+* A bitmap (BM) to indicate whether any document is deleted. This is persisted on disk, and mutable.
 
-The behavior 
+On document deletion, **absent any on-going to modification to the segment**, the bitmap will be modified and fsync-ed to disk. We will talk about segment modification in the next section.
+
+## Segment modification
+
+Situations when segments need to be modified:
+* Merging 2 segments - this is to reduce number of files for a collection, less duplication and better search performance.
+* Vacuuming the segment - this is to remove the deleted documents from the segment.
+
+During segment modification, modifying the bitmap will lead to race condition. Therefore, it's important that we buffer up the changes to the bitmap, but still make those changes available to query (to provide a consistent query experience).
+
+To do that, during segment modification, we will wrap the segment in a special type of segment, called `PendingModificationSegment`. A doc deletion request will be queued up in the deletion request queue (DRQ). Note that each pending segment will have its own DRQ. If there is a query, it will need to read this queue to filter out deleted documents. Once the modification is finished, we will need to apply these deletion requests from the DRQ to this newly created segment. Note that during this time, write requests will need to be stalled, because we need to synchronize the DRQ. That means applying these deletion requests must be fast.
