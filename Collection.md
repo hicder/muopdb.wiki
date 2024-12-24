@@ -28,7 +28,7 @@ Translating to each segment, however, we only support 3 APIs for segment: search
 
 There is an invariant we maintain: a document could be in multiple segments, but it could only be in live (non-deleted) state in at most one segment. That means, when we delete, we will need to find the segment which that document is live, and then delete it.
 
-Each segment will now contains 3 more pieces of information, in a addition to the vector index and vector storage:
+Each segment will now contains 2 more pieces of information, in a addition to the vector index and vector storage:
 * A Bloom filter (BF) to quickly identify whether a doc-id exists in this segment. This is constructed during segment construction, and modified in the mutable segment. Once segment becomes immutable, BF is also no longer mutable.
 * A bitmap (BM) to indicate whether any document is deleted. This is persisted on disk, and mutable.
 
