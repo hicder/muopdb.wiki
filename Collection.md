@@ -30,7 +30,7 @@ Each segment will now contains 2 more pieces of information, in a addition to th
 * A Bloom filter (BF) to quickly identify whether a doc-id exists in this segment. This is constructed during segment construction, and modified in the mutable segment. Once segment becomes immutable, BF is also no longer mutable.
 * A bitmap (BM) to indicate whether any document is deleted. This is persisted on disk, and mutable.
 
-On document deletion, **absent any on-going to modification to the segment**, the bitmap will be modified and fsync-ed to disk. We will talk about segment modification in the next section.
+On document deletion, **absent any on-going modification to the segment**, the bitmap will be modified and fsync-ed to disk. We will talk about segment modification in the next section.
 
 ## Segment modification
 
