@@ -41,3 +41,16 @@ Situations when segments need to be modified:
 During segment modification, modifying the bitmap will lead to race condition. Therefore, it's important that we buffer up the changes to the bitmap, but still make those changes available to query (to provide a consistent query experience).
 
 To do that, during segment modification, we will wrap the segment in a special type of segment, called `PendingModificationSegment`. A doc deletion request will be queued up in the deletion request queue (DRQ). Note that each pending segment will have its own DRQ. If there is a query, it will need to read this queue to filter out deleted documents. Once the modification is finished, we will need to apply these deletion requests from the DRQ to this newly created segment. Note that during this time, write requests will need to be stalled, because we need to synchronize the DRQ. That means applying these deletion requests must be fast.
+
+# Synchronization
+We will protect the collection with a `RWLock`. On operations that do not modify the version (a.k.a no new segments are added nor segments are deleted) (`search`, `insert`, `delete` points), we only grab read lock. On segment modification, we will grab write lock. We of course need to really minimize the critical section that grabs write lock, since it stalls query.
+
+Inside the collection, each segment will be protected with a `RWLock` as well. `search` will grab read lock. `insert` TBD (we might use a concurrent data structure inside the mutable segment). On `delete`, we will grab write lock and modify the deleted bitmap.
+
+On segment modification, we will first grab collection's read lock to compute which segments that need modified. Then we will create a `PendingModificationSegment` to grab the segments that need modified, then grab write lock, replace those segments with the new pending segment (this should be quick). Then we will release write lock and continue with our operations. Once done, grab write lock, do the swap quickly, and release.
+
+Safety note:
+* Always grab the collection lock first before grabbing the segment lock.
+* Only grab 1 segment lock at a time
+
+This should minimize the critical sections of our operations.
