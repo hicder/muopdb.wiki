@@ -51,7 +51,7 @@ Old:
   * Protobuf pack the vec<f32> into a byte buffer
   * Send the RPC
 * Server
-  * Protobuf unpacks the byte buffer into vec<f32> in a loop, byte by byte <--- This is VERY expensive!
+  * Protobuf unpacks the byte buffer into vec<f32> in a loop, float by float <--- This is VERY expensive!
   * invokes collection.insert
 ```
 New:
@@ -66,7 +66,7 @@ New:
 As you can see, the code just cast a series of u8 (byte) into a series of f32:
 ```
 let vectors_buffer: String = req.vectors;
-let vectors: &[f32] = transmute_u8_to_slice(&vectors_buffer);
+let vectors: &[f32] = transmute_u8_to_slice(&vectors_buffer);  // <-- This is just a cast!
 ```
 This avoids deserialization in a loop.
 
