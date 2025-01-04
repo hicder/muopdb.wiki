@@ -9,3 +9,4 @@
 - [[Internals]]
   - [[Collection Internals]]
   - [[Optimization: Reindexing]]
+  - [[Optimization: Zero‐copy insert‐batch]]
