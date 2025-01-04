@@ -71,10 +71,12 @@ This avoids deserialization in a loop.
 # Result
 * PR: https://github.com/hicder/muopdb/pull/256
 * Runtime:
+
 Before
 ```
 [2025-01-01T18:10:55.167Z INFO  insert] Inserted all documents in 16.947639482s
 ```
+
 After
 ```
 [2025-01-01T18:46:04.902Z INFO  insert] Inserted all documents in 8.948953746s
