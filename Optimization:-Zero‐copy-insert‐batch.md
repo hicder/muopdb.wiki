@@ -46,21 +46,23 @@ message InsertBinaryRequest {
 The difference between the 2 code path will be:
 
 Old:
+```
 * Client
   * Protobuf pack the vec<f32> into a byte buffer
   * Send the RPC
 * Server
   * Protobuf unpacks the byte buffer into vec<f32> in a loop, byte by byte <--- This is VERY expensive!
   * invokes collection.insert
-
+```
 New:
+```
 * Client
   * We pack the vec<f32> into a byte buffer
   * Send the RPC
 * Server
   * Probuf does NOT unpack the byte buffer in a loop, just copy that buffer into a string
   * invokes collection.insert
-
+```
 As you can see, the code just cast a series of u8 (byte) into a series of f32:
 ```
 let vectors_buffer: String = req.vectors;
