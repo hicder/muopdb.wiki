@@ -39,7 +39,7 @@ As you can see, you just need a contiguous buffer of `f32`. That means, we can j
 message InsertBinaryRequest {
   string collection_name = 1;
   bytes ids = 2;
-  bytes vectors = 3;
+  bytes vectors = 3;  // <-- this is the manually packed f32 buffer
 }
 ```
 
