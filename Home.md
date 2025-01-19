@@ -4,5 +4,8 @@ Welcome to the MuopDB wiki! Please choose a section to continue:
 
 Check the navigation bar on the right for more pages
 
+## Internals
+This [page](https://github.com/hicder/muopdb/wiki/Internals) lists some docs on MuopDB internals.
+
 ## Development
 Read [this guide](https://github.com/hicder/muopdb/wiki/Development) for those who directly work on MuopDB
