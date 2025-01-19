@@ -2,6 +2,8 @@
 It's just a table in other SQL databases.
 
 # Organization
+![Screenshot_20250119_050917](https://github.com/user-attachments/assets/e830e0c5-06db-48e2-9ac4-ab4a52cfaf13)
+
 Each collection will have multiple segments. There will be one mutable segment, and multiple immutable segments. Each version will consist of a set of segments. During query, we will grab a snapshot of the collection (which basically atomically copy the list of segments of the current version), and run the query in it.
 
 A new version is created when the list of segments changes. For example, if we merge 2 segments into one, or vacumm a segment (to cleanup the tombstone), a new version will be created.
