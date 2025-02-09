@@ -1,7 +1,7 @@
 # Dependencies
 Most of the dependencies are fetched through Cargo, so it's automatically handled.
 There are a few manual dependencies you'll need such as HDF5 and protobuf. You can probably use the dependencies shipped with your system/distro.
-
+## Libraries
 * On Linux
 ```
 sudo pacman -Syu hdf5 protobuf openblas
@@ -11,7 +11,25 @@ sudo pacman -Syu hdf5 protobuf openblas
 ```
 brew install hdf5 protobuf openblas
 ```
+## Etcd
+Etcd is used to manage cluster information for MuopDB
 
+* On Linux
+```
+sudo pacman -Syu yamllint go
+```
+* On Mac (TBD - you probably can just install through homebrew)
+* Compile
+```
+# Checkout etcd directory
+git clone https://github.com/etcd-io/etcd.git
+cd etcd
+make build -j 10
+
+# Run etcd
+./bin/etcd
+```
+## Build
 Then, go back to your muopdb checkout and try building it
 ```
 cargo build --release
